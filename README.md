@@ -22,9 +22,9 @@ Minecraft Java 版 **1.13 → 26.3** 的完整 Emoji 聊天系统。纯服务端
 | [`Universal_Emoji.zip`](https://github.com/erygghhj/Minecraft-TriEmoji/raw/main/dist/Universal_Emoji.zip) | 1.20 – 26.3 | 资源包（**必装**） |
 | [`Universal_Emoji_1.19.zip`](https://github.com/erygghhj/Minecraft-TriEmoji/raw/main/dist/Universal_Emoji_1.19.zip) | 1.19.3 – 1.19.4 | 资源包（**必装**，只给这两个版本用） |
 | [`Universal_Emoji_legacy.zip`](https://github.com/erygghhj/Minecraft-TriEmoji/raw/main/dist/Universal_Emoji_legacy.zip) | 1.13 – 1.19.2 | 资源包（**必装**） |
-| [`UniversalEmoji-Paper-1.20+-2.2.0.jar`](https://github.com/erygghhj/Minecraft-TriEmoji/raw/main/release/UniversalEmoji-Paper-1.20+-2.2.0.jar) | Paper 1.19 – 26.3 | 插件 |
-| [`UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.0.jar`](https://github.com/erygghhj/Minecraft-TriEmoji/raw/main/release/UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.0.jar) | Spigot/Paper 1.13 – 1.18 | 插件 |
-| [`UniversalEmoji-Spigot-1.20+-2.2.0.jar`](https://github.com/erygghhj/Minecraft-TriEmoji/raw/main/release/UniversalEmoji-Spigot-1.20+-2.2.0.jar) | Spigot **1.19 – 26.3** | 插件（S 版） |
+| [`UniversalEmoji-Paper-1.20+-2.2.1.jar`](https://github.com/erygghhj/Minecraft-TriEmoji/raw/main/release/UniversalEmoji-Paper-1.20+-2.2.1.jar) | Paper 1.19 – 26.3 | 插件 |
+| [`UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.1.jar`](https://github.com/erygghhj/Minecraft-TriEmoji/raw/main/release/UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.1.jar) | Spigot/Paper 1.13 – 1.18 | 插件 |
+| [`UniversalEmoji-Spigot-1.20+-2.2.1.jar`](https://github.com/erygghhj/Minecraft-TriEmoji/raw/main/release/UniversalEmoji-Spigot-1.20+-2.2.1.jar) | Spigot **1.19 – 26.3** | 插件（S 版） |
 
 资源包和插件必须成对使用，只装插件不装包，游戏里只会显示空白方块。
 
@@ -51,11 +51,11 @@ Minecraft Java 版 **1.13 → 26.3** 的完整 Emoji 聊天系统。纯服务端
 
 | 《我的世界》Java 版 | 资源包 | 插件 | 说明 |
 | --- | --- | --- | --- |
-| 1.13 – 1.15 | `Universal_Emoji_legacy.zip` | `UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.0.jar` | `AsyncPlayerChatEvent`，无聊天签名 |
-| 1.16 – 1.18 | `Universal_Emoji_legacy.zip` | `UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.0.jar` | `api-version: 1.13`，事件仍是标准路径 |
-| 1.19 – 1.19.2 | `Universal_Emoji_legacy.zip` | **P 版**：`UniversalEmoji-Paper-1.20+-2.2.0.jar`<br>**S 版**：`UniversalEmoji-Spigot-1.20+-2.2.0.jar` | 1.19 起有聊天签名，取消事件后由服务端重新广播 |
-| 1.19.3 – 1.19.4 | `Universal_Emoji_1.19.zip` | **P 版**：`UniversalEmoji-Paper-1.20+-2.2.0.jar`<br>**S 版**：`UniversalEmoji-Spigot-1.20+-2.2.0.jar` | 这两个版本 `pack_format` 是 12，落在 legacy(4..9) 与 modern(15+) 之外，不吃警告必须用这个包 |
-| 1.20 – 26.3 | `Universal_Emoji.zip` | **P 版**：`UniversalEmoji-Paper-1.20+-2.2.0.jar`<br>**S 版**：`UniversalEmoji-Spigot-1.20+-2.2.0.jar` | P 版走 `AsyncChatEvent`，S 版走 `AsyncPlayerChatEvent` |
+| 1.13 – 1.15 | `Universal_Emoji_legacy.zip` | `UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.1.jar` | `AsyncPlayerChatEvent`，无聊天签名 |
+| 1.16 – 1.18 | `Universal_Emoji_legacy.zip` | `UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.1.jar` | `api-version: 1.13`，事件仍是标准路径 |
+| 1.19 – 1.19.2 | `Universal_Emoji_legacy.zip` | **P 版**：`UniversalEmoji-Paper-1.20+-2.2.1.jar`<br>**S 版**：`UniversalEmoji-Spigot-1.20+-2.2.1.jar` | 1.19 起有聊天签名，取消事件后由服务端重新广播 |
+| 1.19.3 – 1.19.4 | `Universal_Emoji_1.19.zip` | **P 版**：`UniversalEmoji-Paper-1.20+-2.2.1.jar`<br>**S 版**：`UniversalEmoji-Spigot-1.20+-2.2.1.jar` | 这两个版本 `pack_format` 是 12，落在 legacy(4..9) 与 modern(15+) 之外，不吃警告必须用这个包 |
+| 1.20 – 26.3 | `Universal_Emoji.zip` | **P 版**：`UniversalEmoji-Paper-1.20+-2.2.1.jar`<br>**S 版**：`UniversalEmoji-Spigot-1.20+-2.2.1.jar` | P 版走 `AsyncChatEvent`，S 版走 `AsyncPlayerChatEvent` |
 
 > **1.10 – 1.12 为什么不在表里**：这一代客户端还没有 `assets/minecraft/font/default.json` 这套字体提供者系统（1.13 才引入），资源包在机制层面无法给客户端新增字形。要在 1.10 – 1.12 显示 emoji，只能走替换 `textures/font/unicode_page_*.png` 的老路子，那是另一套图集切分方式，本版没有提供。**因此 legacy 插件的支持范围是 1.13 – 1.18**，1.10 – 1.12 不在支持范围内（旧文档里写的 1.10 是笔误）。
 
@@ -72,6 +72,8 @@ Minecraft Java 版 **1.13 → 26.3** 的完整 Emoji 聊天系统。纯服务端
 - `modern`：`pack_format: 15` + `min_format` / `max_format: 15..999`（**1.21.9 起 Mojang 删掉了 `supported_formats`，改用 `min_format` / `max_format`**，写老字段会被判“不兼容/已损坏”）
 
 图集也拆成了 **15 张 512×512** 的分片（原来是一张 512×7680 的长条），避免部分客户端因为单张纹理过高而直接加载失败。
+
+**图集必须放在 `assets/minecraft/textures/font/`**，`default.json` 放在 `assets/minecraft/font/`。bitmap provider 的 `file` 是相对 `textures/` 解析的，放错目录客户端会抛 `FileNotFoundException: minecraft:textures/font/universal_emoji_0.png`，然后整个默认字体加载失败、资源包被踢回原版。
 
 **实测起服验证过的**：Paper 1.21.11（build 132）、Paper 26.3（build 252，Java 25）。
 **Spigot 版（S 版）目前只有静态验证**（字节码零 `io.papermc` / `net.kyori` 引用、jar 条目齐全、下载链路 200），还没有在真实 Spigot 服起过服。
@@ -130,9 +132,9 @@ mvn -B package
 产物：
 
 ```
-emoji-plugin-modern/target/UniversalEmoji-Paper-1.20+-2.2.0.jar          # Paper 1.19 - 26.3
-emoji-plugin-spigot/target/UniversalEmoji-Spigot-1.20+-2.2.0.jar        # Spigot 1.19 - 26.3
-emoji-plugin-legacy/target/UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.0.jar   # 1.13 - 1.18（Spigot/Paper 通用）
+emoji-plugin-modern/target/UniversalEmoji-Paper-1.20+-2.2.1.jar          # Paper 1.19 - 26.3
+emoji-plugin-spigot/target/UniversalEmoji-Spigot-1.20+-2.2.1.jar        # Spigot 1.19 - 26.3
+emoji-plugin-legacy/target/UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.1.jar   # 1.13 - 1.18（Spigot/Paper 通用）
 ```
 
 ---
@@ -146,7 +148,7 @@ emoji-plugin-legacy/target/UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.0.jar   # 1
 ```yaml
 resourcepack:
   url: "https://你的域名/Universal_Emoji.zip"
-  sha1: "0ae232caf8b8211c3d485c18c11c28c6e541ec11"
+  sha1: "0c913d88c9d0eee7b7f80cd83b8184efd972c4b1"
   force: true
 ```
 
@@ -154,7 +156,7 @@ resourcepack:
 
 > 插件**不会**读取本地 zip，也不会自己开 HTTP 服务。它只把 URL 和 SHA-1 发给客户端，客户端自己去下载。
 
-> **只推一个包**：`config.yml` 只有一个 `url`，服务器上限也就是“全员同一份资源包”。如果你的玩家主力是 1.19.3 / 1.19.4，就把上面两行换成 `Universal_Emoji_1.19.zip` 的地址和 sha1 `6440399e159c149171919a5c97ef0fc45c7917fd`；主力是 1.20+ 就保持默认的 modern 包。
+> **只推一个包**：`config.yml` 只有一个 `url`，服务器上限也就是“全员同一份资源包”。如果你的玩家主力是 1.19.3 / 1.19.4，就把上面两行换成 `Universal_Emoji_1.19.zip` 的地址和 sha1 `1eb3a7a27bd36369a2ef101e03d2c5d3abe1bd13`；主力是 1.20+ 就保持默认的 modern 包。
 
 ---
 

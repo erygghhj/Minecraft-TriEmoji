@@ -40,9 +40,15 @@ public final class UniversalEmojiPlugin extends JavaPlugin {
 
         getServer().getPluginManager().registerEvents(new ChatListener(this, processor), this);
         getServer().getPluginManager().registerEvents(new ContentListener(processor), this);
+        getServer().getPluginManager().registerEvents(new ResourcePackStatusListener(this), this);
         ResourcePackPusher packPusher = new ResourcePackPusher(this);
         getServer().getPluginManager().registerEvents(packPusher, this);
         packPusher.pushAll();
+
+        if (getCommand("ue") != null) {
+            getCommand("ue").setExecutor(new EmojiCommand(this, packPusher));
+            getCommand("ue").setTabCompleter(new EmojiCommand(this, packPusher));
+        }
 
         getLogger().info("Universal Emoji ready: " + table.size()
                 + " sequences supported on iOS + Android + Windows, "

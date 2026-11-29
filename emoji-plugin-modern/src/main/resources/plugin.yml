@@ -1,7 +1,17 @@
 name: UniversalEmoji
-version: '2.2.0'
+version: '2.2.1'
 main: io.github.universalemoji.plugin.UniversalEmojiPlugin
 api-version: '1.19'
 description: PUA bitmap emoji chat for Paper 1.19 - 26.3
 authors: [UniversalEmoji]
 website: https://github.com/erygghhj/Minecraft-TriEmoji
+commands:
+  ue:
+    description: Reload the Universal Emoji config and re-push the resource pack
+    usage: /ue status | /ue reload | /ue pack
+    aliases: [universalemoji]
+    permission: universalemoji.admin
+permissions:
+  universalemoji.admin:
+    description: Manage Universal Emoji at runtime
+    default: op

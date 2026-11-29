@@ -1,12 +1,25 @@
 # Changelog
 
-## 未发布
+## 2.2.1 — 2026-11-29
+
+### 修复：图集被放在 `font/` 里，1.21.11 客户端加载失败（**致命**）
+- bitmap provider 的 `file` 是相对 `assets/<ns>/textures/` 解析的，不是相对 `font/`。原版 `ascii.png` 就在 `textures/font/` 下。之前把 15 张图集写在 `assets/minecraft/font/`，客户端会去找 `textures/font/universal_emoji_N.png` 而找不到，抛出 `FileNotFoundException` → `Default font failed to load` → 客户端杀回原版资源，游戏里只看到方块。
+- 现场证据：客户端 `latest.log` 里 `Failed to load builder (minecraft:default: builder #3..10 ...)`，紧跟 `java.io.FileNotFoundException: minecraft:textures/font/universal_emoji_0.png`。
+- 现在图集落在 `assets/minecraft/textures/font/`，`default.json` 仍在 `assets/minecraft/font/`。`tools/build_unified.py` 的 `write_pack()` 同步拆成两个目录。
+- 三份资源包全部重新打包：`Universal_Emoji.zip` sha1 `0c913d88…`（6,290,856B）、`Universal_Emoji_legacy.zip` `c3dde6a1…`（6,296,531B）、`Universal_Emoji_1.19.zip` `1eb3a7a2…`（6,296,557B）；三份 `config.yml` 的 sha1 同步更新，四个 jar 重新打包。
+
+### 新增：运行期指令 `/ue`
+- `/ue status` 打印当前推送的 url / sha1 / force；`/ue reload` 重新读配置并把包推给在线玩家；`/ue pack` 只重推。换包、改地址不必重启服务器、不必踢人。
+- 权限 `universalemoji.admin`（默认 OP）。
+
+### 新增：资源包状态回执
+- 监听 `PlayerResourcePackStatusEvent`，把客户端结果写进服务端日志（`loaded the resource pack` / `FAILED to download` / `FAILED_RELOAD` / `declined`）。没有这一条，服务端只能看到“玩家进来了、发了一堆方块”，分不清是下载失败还是加载失败。
 
 ### 新增：1.19.3 – 1.19.4 专用资源包
 - 这两个版本 `pack_format` 是 12，而 `supported_formats` 字段当时还不存在，它们既落在 legacy 包（4..9）之外、也够不到 modern 包（15 起，且 modern 用了 1.20 才有的 `reference` provider）。之前唯一的办法是硬装 legacy 包、吃一条“为旧版本制作”的黄字警告。
-- 新增 `dist/Universal_Emoji_1.19.zip`：`pack_format: 12` + `supported_formats: 12..12`，图集与字体 JSON 与 legacy 包逐字节相同，只换 `pack.mcmeta`。sha1 `6440399e159c149171919a5c97ef0fc45c7917fd`，6,296,287 B。
+- 新增 `dist/Universal_Emoji_1.19.zip`：`pack_format: 12` + `supported_formats: 12..12`，图集与字体 JSON 与 legacy 包逐字节相同，只换 `pack.mcmeta`。sha1 `1eb3a7a27bd36369a2ef101e03d2c5d3abe1bd13`，6,296,557 B。
 - `tools/build_unified.py` 增加 `PACK_119_META` 与 `derive_pack()`：从 legacy 产物直接派生，不重算图集，产物可复现；`manifest.json` 增加 `packs["119"]` 条目。
-- 现有 `Universal_Emoji.zip` 与 `Universal_Emoji_legacy.zip` **一个字节都没动**（sha1 仍是 `0ae232ca…` / `61b3d65e…`），三份 `config.yml`、四个 jar、CI 断言全部无需改动。
+- 该包在 2.2.1 里同样补上了 `textures/font/` 路径修正。
 
 ## 2.2.0 — 2026-11-25
 

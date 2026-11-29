@@ -1,4 +1,4 @@
-# Universal Emoji 2.2.0
+# Universal Emoji 2.2.1
 
 《我的世界》Java 版 **1.13 → 26.3** 的 Emoji 聊天系统。服务端把原生 emoji 换成私用区字符，客户端靠资源包渲染成彩色图标，不需要任何客户端模组。
 
@@ -10,14 +10,14 @@
 
 | 文件 | 类型 |
 | --- | --- |
-| `UniversalEmoji-Paper-1.20+-2.2.0.jar` | 插件（Paper 1.19 – 26.3） |
+| `UniversalEmoji-Paper-1.20+-2.2.1.jar` | 插件（Paper 1.19 – 26.3） |
 | `Universal_Emoji.zip` | **资源包（必需）** |
 
 ### 分组二：Spigot 1.19 – 26.3（S 版）
 
 | 文件 | 类型 |
 | --- | --- |
-| `UniversalEmoji-Spigot-1.20+-2.2.0.jar` | 插件（Spigot 1.19 – 26.3，**纯 Bukkit API，不含任何 Paper 类**） |
+| `UniversalEmoji-Spigot-1.20+-2.2.1.jar` | 插件（Spigot 1.19 – 26.3，**纯 Bukkit API，不含任何 Paper 类**） |
 | `Universal_Emoji.zip` | **资源包（必需）**（1.20 – 26.3） |
 | `Universal_Emoji_legacy.zip` | **资源包（必需）**（1.19 – 1.19.2） |
 | `Universal_Emoji_1.19.zip` | **资源包（必需）**（仅 1.19.3 – 1.19.4） |
@@ -26,17 +26,17 @@
 
 | 文件 | 类型 |
 | --- | --- |
-| `UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.0.jar` | 插件（Spigot/Paper 1.13 – 1.18；文件名沿用历史命名） |
+| `UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.1.jar` | 插件（Spigot/Paper 1.13 – 1.18；文件名沿用历史命名） |
 | `Universal_Emoji_legacy.zip` | **资源包（必需）** |
 
 ## 《我的世界》版本对照
 
 | 游戏版本 | 资源包 | 插件 | 说明 |
 | --- | --- | --- | --- |
-| 1.13 – 1.18 | `Universal_Emoji_legacy.zip` | `UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.0.jar` | `AsyncPlayerChatEvent`，无聊天签名；`api-version: 1.13` |
-| 1.19 – 1.19.2 | `Universal_Emoji_legacy.zip` | **P 版** `UniversalEmoji-Paper-1.20+-2.2.0.jar`<br>**S 版** `UniversalEmoji-Spigot-1.20+-2.2.0.jar` | 1.19 起有聊天签名，取消事件后由服务端重新广播 |
-| 1.19.3 – 1.19.4 | `Universal_Emoji_1.19.zip` | **P 版** `UniversalEmoji-Paper-1.20+-2.2.0.jar`<br>**S 版** `UniversalEmoji-Spigot-1.20+-2.2.0.jar` | `pack_format` 是 12，legacy(4..9) 与 modern(15+) 都盖不到，用这个包才不弹警告 |
-| 1.20 – 26.3 | `Universal_Emoji.zip` | **P 版** `UniversalEmoji-Paper-1.20+-2.2.0.jar`<br>**S 版** `UniversalEmoji-Spigot-1.20+-2.2.0.jar` | P 版走 `AsyncChatEvent`，S 版走 `AsyncPlayerChatEvent` |
+| 1.13 – 1.18 | `Universal_Emoji_legacy.zip` | `UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.1.jar` | `AsyncPlayerChatEvent`，无聊天签名；`api-version: 1.13` |
+| 1.19 – 1.19.2 | `Universal_Emoji_legacy.zip` | **P 版** `UniversalEmoji-Paper-1.20+-2.2.1.jar`<br>**S 版** `UniversalEmoji-Spigot-1.20+-2.2.1.jar` | 1.19 起有聊天签名，取消事件后由服务端重新广播 |
+| 1.19.3 – 1.19.4 | `Universal_Emoji_1.19.zip` | **P 版** `UniversalEmoji-Paper-1.20+-2.2.1.jar`<br>**S 版** `UniversalEmoji-Spigot-1.20+-2.2.1.jar` | `pack_format` 是 12，legacy(4..9) 与 modern(15+) 都盖不到，用这个包才不弹警告 |
+| 1.20 – 26.3 | `Universal_Emoji.zip` | **P 版** `UniversalEmoji-Paper-1.20+-2.2.1.jar`<br>**S 版** `UniversalEmoji-Spigot-1.20+-2.2.1.jar` | P 版走 `AsyncChatEvent`，S 版走 `AsyncPlayerChatEvent` |
 
 三份资源包的图集逐字节相同，只有 `pack.mcmeta` 和字体 JSON 写法不同：`legacy` 用内联 `bitmap`（1.13 结构，格式号 4），`1.19` 与 `legacy` 完全相同只是格式号改成 12，`modern` 用三个 `reference`（1.20 才有的写法，格式号 15）。
 
@@ -51,7 +51,7 @@
 ```yaml
 resourcepack:
   url: "https://你的域名/Universal_Emoji.zip"
-  sha1: "0ae232caf8b8211c3d485c18c11c28c6e541ec11"
+  sha1: "0c913d88c9d0eee7b7f80cd83b8184efd972c4b1"
   force: true
 ```
 
@@ -59,8 +59,8 @@ resourcepack:
 
 当前两个资源包的 SHA-1：
 
-- `Universal_Emoji.zip` → `0ae232caf8b8211c3d485c18c11c28c6e541ec11`
-- `Universal_Emoji_legacy.zip` → `61b3d65e8a5d4457b1cfa2f2454e9901bf028f78`
+- `Universal_Emoji.zip` → `0c913d88c9d0eee7b7f80cd83b8184efd972c4b1`
+- `Universal_Emoji_legacy.zip` → `c3dde6a1e811e6e0b6e394f90c54bfcf2beeda89`
 
 ## 覆盖范围
 

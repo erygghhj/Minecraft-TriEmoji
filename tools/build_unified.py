@@ -430,13 +430,18 @@ def write_pack(
         shutil.rmtree(staging)
     font_dir = staging / "assets" / "minecraft" / "font"
     font_dir.mkdir(parents=True)
+    # A bitmap provider's "file" is resolved against assets/<ns>/textures/, not
+    # against assets/<ns>/font/. Vanilla ships ascii.png in textures/font/, so
+    # the tiles live there while default.json stays in font/.
+    tile_dir = staging / "assets" / "minecraft" / "textures" / "font"
+    tile_dir.mkdir(parents=True)
 
     cell = sheet.width // len(chars[0])
     for index in range(0, len(chars), TILE_ROWS):
         chunk = chars[index:index + TILE_ROWS]
         top = index * cell
         tile = sheet.crop((0, top, sheet.width, top + len(chunk) * cell))
-        tile.save(font_dir / f"universal_emoji_{index // TILE_ROWS}.png", optimize=True)
+        tile.save(tile_dir / f"universal_emoji_{index // TILE_ROWS}.png", optimize=True)
 
     default = build_default_json(template, chars, ascent, height, "universal_emoji")
     text = json.dumps(default, ensure_ascii=False, indent=4)
