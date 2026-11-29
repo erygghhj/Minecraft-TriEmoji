@@ -297,6 +297,18 @@ LEGACY_PACK_META = {
     }
 }
 
+# 1.19.3 / 1.19.4 use pack_format 12, which falls outside both ranges above
+# (legacy stops at 9, modern starts at 15). They also do not know the
+# "reference" provider, so this pack is the legacy layout re-labelled as 12:
+# same atlas, same inline bitmap providers, no warning on those two versions.
+PACK_119_META = {
+    "pack": {
+        "pack_format": 12,
+        "description": "Universal Emoji (Twemoji 15.1) - PUA glyph sheet (1.19.3-1.19.4)",
+        "supported_formats": {"min_inclusive": 12, "max_inclusive": 12},
+    }
+}
+
 # max rows per tile: 16 rows * 32px = 512px tall, small enough for any client
 TILE_ROWS = 16
 
@@ -373,6 +385,26 @@ def apply_overrides(support: Dict[str, bool], seq: str, overrides: dict) -> Dict
 # --------------------------------------------------------------------------- #
 # step 6 - writer
 # --------------------------------------------------------------------------- #
+
+def derive_pack(src: Path, dst: Path, pack_meta: dict) -> Path:
+    """Re-emit an existing pack with a different pack.mcmeta.
+
+    Every other entry is copied byte for byte, so the atlas, the font providers
+    and the vanilla templates stay identical; only the format declaration
+    changes. Used to give 1.19.3-1.19.4 a pack_format 12 twin of the legacy pack
+    without regenerating the sheet.
+    """
+    with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zout:
+        for info in zin.infolist():
+            data = zin.read(info.filename)
+            if info.filename == "pack.mcmeta":
+                data = json.dumps(pack_meta, indent=2, ensure_ascii=False).encode()
+            entry = zipfile.ZipInfo(info.filename, date_time=info.date_time)
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            entry.external_attr = info.external_attr
+            zout.writestr(entry, data)
+    return dst
+
 
 def sha1_of(path: Path) -> str:
     h = hashlib.sha1()
@@ -494,6 +526,12 @@ def main() -> int:
                                 LEGACY_PACK_META, template_legacy)
         log(f"legacy pack -> {legacy_zip}")
 
+    # 1.19.3 / 1.19.4 derived from the legacy pack: identical payload, format 12
+    pack_119 = None
+    if legacy_zip is not None:
+        pack_119 = derive_pack(legacy_zip, out_dir / "Universal_Emoji_1.19.zip", PACK_119_META)
+        log(f"1.19.3/1.19.4 pack -> {pack_119}")
+
     # platform tables
     index = build_platform_index(emoji_data)
     overrides_path = Path(__file__).with_name("platform_overrides.json")
@@ -525,6 +563,12 @@ def main() -> int:
             "file": legacy_zip.name,
             "sha1": sha1_of(legacy_zip),
             "size": legacy_zip.stat().st_size,
+        }
+    if pack_119:
+        manifest["packs"]["119"] = {
+            "file": pack_119.name,
+            "sha1": sha1_of(pack_119),
+            "size": pack_119.stat().st_size,
         }
 
     (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")

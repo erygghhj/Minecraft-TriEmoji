@@ -1,5 +1,13 @@
 # Changelog
 
+## 未发布
+
+### 新增：1.19.3 – 1.19.4 专用资源包
+- 这两个版本 `pack_format` 是 12，而 `supported_formats` 字段当时还不存在，它们既落在 legacy 包（4..9）之外、也够不到 modern 包（15 起，且 modern 用了 1.20 才有的 `reference` provider）。之前唯一的办法是硬装 legacy 包、吃一条“为旧版本制作”的黄字警告。
+- 新增 `dist/Universal_Emoji_1.19.zip`：`pack_format: 12` + `supported_formats: 12..12`，图集与字体 JSON 与 legacy 包逐字节相同，只换 `pack.mcmeta`。sha1 `6440399e159c149171919a5c97ef0fc45c7917fd`，6,296,287 B。
+- `tools/build_unified.py` 增加 `PACK_119_META` 与 `derive_pack()`：从 legacy 产物直接派生，不重算图集，产物可复现；`manifest.json` 增加 `packs["119"]` 条目。
+- 现有 `Universal_Emoji.zip` 与 `Universal_Emoji_legacy.zip` **一个字节都没动**（sha1 仍是 `0ae232ca…` / `61b3d65e…`），三份 `config.yml`、四个 jar、CI 断言全部无需改动。
+
 ## 2.2.0 — 2026-11-25
 
 ### 新增：告示牌与书页转换

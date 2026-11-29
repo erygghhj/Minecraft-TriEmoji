@@ -20,7 +20,8 @@ Minecraft Java 版 **1.13 → 26.3** 的完整 Emoji 聊天系统。纯服务端
 | 文件 | 适用版本 | 类型 |
 | --- | --- | --- |
 | [`Universal_Emoji.zip`](https://github.com/erygghhj/Minecraft-TriEmoji/raw/main/dist/Universal_Emoji.zip) | 1.20 – 26.3 | 资源包（**必装**） |
-| [`Universal_Emoji_legacy.zip`](https://github.com/erygghhj/Minecraft-TriEmoji/raw/main/dist/Universal_Emoji_legacy.zip) | 1.13 – 1.19.4 | 资源包（**必装**） |
+| [`Universal_Emoji_1.19.zip`](https://github.com/erygghhj/Minecraft-TriEmoji/raw/main/dist/Universal_Emoji_1.19.zip) | 1.19.3 – 1.19.4 | 资源包（**必装**，只给这两个版本用） |
+| [`Universal_Emoji_legacy.zip`](https://github.com/erygghhj/Minecraft-TriEmoji/raw/main/dist/Universal_Emoji_legacy.zip) | 1.13 – 1.19.2 | 资源包（**必装**） |
 | [`UniversalEmoji-Paper-1.20+-2.2.0.jar`](https://github.com/erygghhj/Minecraft-TriEmoji/raw/main/release/UniversalEmoji-Paper-1.20+-2.2.0.jar) | Paper 1.19 – 26.3 | 插件 |
 | [`UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.0.jar`](https://github.com/erygghhj/Minecraft-TriEmoji/raw/main/release/UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.0.jar) | Spigot/Paper 1.13 – 1.18 | 插件 |
 | [`UniversalEmoji-Spigot-1.20+-2.2.0.jar`](https://github.com/erygghhj/Minecraft-TriEmoji/raw/main/release/UniversalEmoji-Spigot-1.20+-2.2.0.jar) | Spigot **1.19 – 26.3** | 插件（S 版） |
@@ -52,19 +53,22 @@ Minecraft Java 版 **1.13 → 26.3** 的完整 Emoji 聊天系统。纯服务端
 | --- | --- | --- | --- |
 | 1.13 – 1.15 | `Universal_Emoji_legacy.zip` | `UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.0.jar` | `AsyncPlayerChatEvent`，无聊天签名 |
 | 1.16 – 1.18 | `Universal_Emoji_legacy.zip` | `UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.0.jar` | `api-version: 1.13`，事件仍是标准路径 |
-| 1.19 – 1.19.4 | `Universal_Emoji_legacy.zip` | **P 版**：`UniversalEmoji-Paper-1.20+-2.2.0.jar`<br>**S 版**：`UniversalEmoji-Spigot-1.20+-2.2.0.jar` | 1.19 起有聊天签名，取消事件后由服务端重新广播 |
+| 1.19 – 1.19.2 | `Universal_Emoji_legacy.zip` | **P 版**：`UniversalEmoji-Paper-1.20+-2.2.0.jar`<br>**S 版**：`UniversalEmoji-Spigot-1.20+-2.2.0.jar` | 1.19 起有聊天签名，取消事件后由服务端重新广播 |
+| 1.19.3 – 1.19.4 | `Universal_Emoji_1.19.zip` | **P 版**：`UniversalEmoji-Paper-1.20+-2.2.0.jar`<br>**S 版**：`UniversalEmoji-Spigot-1.20+-2.2.0.jar` | 这两个版本 `pack_format` 是 12，落在 legacy(4..9) 与 modern(15+) 之外，不吃警告必须用这个包 |
 | 1.20 – 26.3 | `Universal_Emoji.zip` | **P 版**：`UniversalEmoji-Paper-1.20+-2.2.0.jar`<br>**S 版**：`UniversalEmoji-Spigot-1.20+-2.2.0.jar` | P 版走 `AsyncChatEvent`，S 版走 `AsyncPlayerChatEvent` |
 
 > **1.10 – 1.12 为什么不在表里**：这一代客户端还没有 `assets/minecraft/font/default.json` 这套字体提供者系统（1.13 才引入），资源包在机制层面无法给客户端新增字形。要在 1.10 – 1.12 显示 emoji，只能走替换 `textures/font/unicode_page_*.png` 的老路子，那是另一套图集切分方式，本版没有提供。**因此 legacy 插件的支持范围是 1.13 – 1.18**，1.10 – 1.12 不在支持范围内（旧文档里写的 1.10 是笔误）。
 
-两份资源包的差别在字体 JSON 的写法，图集内容完全相同：
+三份资源包的差别在 `pack.mcmeta` 的格式号和字体 JSON 的写法，图集内容完全相同：
 
 - `legacy`：`bitmap` + `legacy_unicode` 全部内联（1.13 – 1.19 不认识 `reference` 类型，不能用引用写法）
+- `1.19`：内容与 `legacy` 逐字节相同，只把 `pack_format` 改成 12，专门喂 1.19.3 / 1.19.4
 - `modern`：三个 `reference`（1.20 才支持 `reference`）+ 自己的分片 `bitmap`
 
 `pack.mcmeta` 按客户端实际支持的字段分开写：
 
-- `legacy`：`pack_format: 4` + `supported_formats: 4..9`（1.13 – 1.19）
+- `legacy`：`pack_format: 4` + `supported_formats: 4..9`（1.13 – 1.19.2）
+- `1.19`：`pack_format: 12` + `supported_formats: 12..12`（1.19.3 – 1.19.4）
 - `modern`：`pack_format: 15` + `min_format` / `max_format: 15..999`（**1.21.9 起 Mojang 删掉了 `supported_formats`，改用 `min_format` / `max_format`**，写老字段会被判“不兼容/已损坏”）
 
 图集也拆成了 **15 张 512×512** 的分片（原来是一张 512×7680 的长条），避免部分客户端因为单张纹理过高而直接加载失败。
@@ -87,7 +91,8 @@ python3 tools/build_unified.py --out dist
 ```
 dist/
 ├── Universal_Emoji.zip          # 1.20+ 用这个
-├── Universal_Emoji_legacy.zip   # 1.13 - 1.19.4 用这个
+├── Universal_Emoji_1.19.zip     # 1.19.3 - 1.19.4 用这个
+├── Universal_Emoji_legacy.zip   # 1.13 - 1.19.2 用这个
 ├── unified_sheet.png            # 512 × 7680 超长图集
 ├── ios.txt / android.txt / windows.txt
 ├── manifest.json
@@ -104,12 +109,13 @@ Minecraft 的 `font/default.json` 是**整体替换**的：只写自己的 bitma
 
 - `modern` 包从 1.21.4 的原版结构出发（`reference → include/space / include/default / include/unifont`）
 - `legacy` 包从 1.16.5 的原版结构出发（完整内联的 `bitmap` + `legacy_unicode`，1.13+ 都认识这些类型）
+- `1.19` 包不单独构造，直接由 `legacy` 省略图集重算、只换 `pack.mcmeta` 得到
 
 然后把自己的 provider 追加到 `providers` 数组**末尾**，原版字形优先级不变。
 
 ### 关于 `pack_format`
 
-按要求写成 `pack_format: 1`，同时补了 `supported_formats: 1 .. 999`。这样 1.21 客户端不会弹“不兼容”红字；1.13 – 1.19.4 客户端都能正常加载。
+三个包各写各的真实格式号，不用“1 + supported_formats 1..999”这种糊法：`legacy` 是 4、`1.19` 是 12、`modern` 是 15（并带 `min_format`/`max_format`）。客户端只会看到跟自己版本匹配的那一条，不会弹“不兼容”红字，也不会把 1.19 客户端喂给带 `reference` 的 modern 包。
 
 ---
 
@@ -147,6 +153,8 @@ resourcepack:
 4. 重启，进服会收到资源包。
 
 > 插件**不会**读取本地 zip，也不会自己开 HTTP 服务。它只把 URL 和 SHA-1 发给客户端，客户端自己去下载。
+
+> **只推一个包**：`config.yml` 只有一个 `url`，服务器上限也就是“全员同一份资源包”。如果你的玩家主力是 1.19.3 / 1.19.4，就把上面两行换成 `Universal_Emoji_1.19.zip` 的地址和 sha1 `6440399e159c149171919a5c97ef0fc45c7917fd`；主力是 1.20+ 就保持默认的 modern 包。
 
 ---
 

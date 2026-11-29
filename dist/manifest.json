@@ -26,6 +26,11 @@
       "file": "Universal_Emoji_legacy.zip",
       "sha1": "61b3d65e8a5d4457b1cfa2f2454e9901bf028f78",
       "size": 6296242
+    },
+    "119": {
+      "file": "Universal_Emoji_1.19.zip",
+      "sha1": "6440399e159c149171919a5c97ef0fc45c7917fd",
+      "size": 6296287
     }
   },
   "platforms": {

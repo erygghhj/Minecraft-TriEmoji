@@ -7,3 +7,4 @@ build_spigot/
 dist/*.png
 dist/sha1.txt
 build/
+__pycache__/

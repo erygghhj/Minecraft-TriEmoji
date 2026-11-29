@@ -19,7 +19,8 @@
 | --- | --- |
 | `UniversalEmoji-Spigot-1.20+-2.2.0.jar` | 插件（Spigot 1.19 – 26.3，**纯 Bukkit API，不含任何 Paper 类**） |
 | `Universal_Emoji.zip` | **资源包（必需）**（1.20 – 26.3） |
-| `Universal_Emoji_legacy.zip` | **资源包（必需）**（1.19 – 1.19.4） |
+| `Universal_Emoji_legacy.zip` | **资源包（必需）**（1.19 – 1.19.2） |
+| `Universal_Emoji_1.19.zip` | **资源包（必需）**（仅 1.19.3 – 1.19.4） |
 
 ### 分组三：1.13 – 1.18（老版本服）
 
@@ -33,12 +34,13 @@
 | 游戏版本 | 资源包 | 插件 | 说明 |
 | --- | --- | --- | --- |
 | 1.13 – 1.18 | `Universal_Emoji_legacy.zip` | `UniversalEmoji-Paper-Legacy-1.10-1.18-2.2.0.jar` | `AsyncPlayerChatEvent`，无聊天签名；`api-version: 1.13` |
-| 1.19 – 1.19.4 | `Universal_Emoji_legacy.zip` | **P 版** `UniversalEmoji-Paper-1.20+-2.2.0.jar`<br>**S 版** `UniversalEmoji-Spigot-1.20+-2.2.0.jar` | 1.19 起有聊天签名，取消事件后由服务端重新广播 |
+| 1.19 – 1.19.2 | `Universal_Emoji_legacy.zip` | **P 版** `UniversalEmoji-Paper-1.20+-2.2.0.jar`<br>**S 版** `UniversalEmoji-Spigot-1.20+-2.2.0.jar` | 1.19 起有聊天签名，取消事件后由服务端重新广播 |
+| 1.19.3 – 1.19.4 | `Universal_Emoji_1.19.zip` | **P 版** `UniversalEmoji-Paper-1.20+-2.2.0.jar`<br>**S 版** `UniversalEmoji-Spigot-1.20+-2.2.0.jar` | `pack_format` 是 12，legacy(4..9) 与 modern(15+) 都盖不到，用这个包才不弹警告 |
 | 1.20 – 26.3 | `Universal_Emoji.zip` | **P 版** `UniversalEmoji-Paper-1.20+-2.2.0.jar`<br>**S 版** `UniversalEmoji-Spigot-1.20+-2.2.0.jar` | P 版走 `AsyncChatEvent`，S 版走 `AsyncPlayerChatEvent` |
 
-两份资源包的图集逐字节相同，只有字体 JSON 写法不同：`legacy` 用 1.16.5 结构（内联 `bitmap` + `legacy_unicode`），`modern` 用 1.21.4 结构（三个 `reference` + 自己的 `bitmap`）。
+三份资源包的图集逐字节相同，只有 `pack.mcmeta` 和字体 JSON 写法不同：`legacy` 用内联 `bitmap`（1.13 结构，格式号 4），`1.19` 与 `legacy` 完全相同只是格式号改成 12，`modern` 用三个 `reference`（1.20 才有的写法，格式号 15）。
 
-`pack.mcmeta` 同时写了 `pack_format: 1` 和 `supported_formats: 1..999`，任何版本都不会弹“不兼容”提示。
+`pack.mcmeta` 按客户端真正支持的字段分开写：`legacy` 是 `pack_format: 4` + `supported_formats: 4..9`；`1.19` 是 `pack_format: 12` + `supported_formats: 12..12`；`modern` 是 `pack_format: 15` + `min_format`/`max_format: 15..999`（1.21.9 起 Mojang 删了 `supported_formats`，写老字段会被判不兼容）。
 
 ## 安装
 
