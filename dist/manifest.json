@@ -1,41 +1,41 @@
 {
-  "generated_at": "2026-11-17T14:14:18Z",
-  "twemoji": "v15.1.0",
-  "assets": 3838,
-  "grid": {
-    "cols": 16,
-    "rows": 240,
-    "cell": 32,
-    "pua_total": 3840
+ "generated_at": "2026-11-17T14:14:18Z",
+ "twemoji": "v15.1.0",
+ "assets": 3838,
+ "grid": {
+  "cols": 16,
+  "rows": 240,
+  "cell": 32,
+  "pua_total": 3840
+ },
+ "font": {
+  "ascent": 7,
+  "height": 8
+ },
+ "pua_range": [
+  "U+E000",
+  "U+EEFF"
+ ],
+ "packs": {
+  "modern": {
+   "file": "Universal_Emoji.zip",
+   "sha1": "f60aae0ca4df0e78d2c26a8a27eec760401e33c8",
+   "size": 6290803
   },
-  "font": {
-    "ascent": 10,
-    "height": 10
+  "legacy": {
+   "file": "Universal_Emoji_legacy.zip",
+   "sha1": "5a56cebdcf5797ffded2c5bcb8ef7ca7642d13e7",
+   "size": 6296443
   },
-  "pua_range": [
-    "U+E000",
-    "U+EEFF"
-  ],
-  "packs": {
-    "modern": {
-      "file": "Universal_Emoji.zip",
-      "sha1": "0c913d88c9d0eee7b7f80cd83b8184efd972c4b1",
-      "size": 6290856
-    },
-    "legacy": {
-      "file": "Universal_Emoji_legacy.zip",
-      "sha1": "c3dde6a1e811e6e0b6e394f90c54bfcf2beeda89",
-      "size": 6296531
-    },
-    "119": {
-      "file": "Universal_Emoji_1.19.zip",
-      "sha1": "1eb3a7a27bd36369a2ef101e03d2c5d3abe1bd13",
-      "size": 6296557
-    }
-  },
-  "platforms": {
-    "ios": 3835,
-    "android": 3838,
-    "windows": 3585
+  "119": {
+   "file": "Universal_Emoji_1.19.zip",
+   "sha1": "7545f3cdd8a3dee5d3df62ee95ef218b37e57b5e",
+   "size": 6296469
   }
+ },
+ "platforms": {
+  "ios": 3835,
+  "android": 3838,
+  "windows": 3585
+ }
 }

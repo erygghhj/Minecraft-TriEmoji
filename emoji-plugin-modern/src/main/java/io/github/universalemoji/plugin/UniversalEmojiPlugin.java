@@ -39,7 +39,7 @@ public final class UniversalEmojiPlugin extends JavaPlugin {
         EmojiTextProcessor processor = new EmojiTextProcessor(table, unsupportedText);
 
         getServer().getPluginManager().registerEvents(new ChatListener(this, processor), this);
-        getServer().getPluginManager().registerEvents(new ContentListener(processor), this);
+        getServer().getPluginManager().registerEvents(new ContentListener(this, processor), this);
         getServer().getPluginManager().registerEvents(new ResourcePackStatusListener(this), this);
         ResourcePackPusher packPusher = new ResourcePackPusher(this);
         getServer().getPluginManager().registerEvents(packPusher, this);

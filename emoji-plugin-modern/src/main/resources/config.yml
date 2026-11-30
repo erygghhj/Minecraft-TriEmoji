@@ -4,7 +4,7 @@
 
 resourcepack:
   url: "https://example.com/Universal_Emoji.zip"
-  sha1: "0c913d88c9d0eee7b7f80cd83b8184efd972c4b1"
+  sha1: "f60aae0ca4df0e78d2c26a8a27eec760401e33c8"
   prompt: "Universal Emoji 资源包"
   force: true
 

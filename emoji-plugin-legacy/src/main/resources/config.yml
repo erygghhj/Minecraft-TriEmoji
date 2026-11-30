@@ -3,7 +3,7 @@
 
 resourcepack:
   url: "https://example.com/Universal_Emoji_legacy.zip"
-  sha1: "c3dde6a1e811e6e0b6e394f90c54bfcf2beeda89"
+  sha1: "5a56cebdcf5797ffded2c5bcb8ef7ca7642d13e7"
 
 emoji:
   columns: 16

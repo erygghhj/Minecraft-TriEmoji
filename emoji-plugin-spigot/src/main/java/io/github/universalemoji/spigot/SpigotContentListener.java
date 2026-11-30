@@ -40,11 +40,6 @@ public final class SpigotContentListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onBookEdit(PlayerEditBookEvent event) {
-        // a signed book is final: rewriting its pages there throws on Paper, and the
-        // completed draft was already converted one step before signing
-        if (event.isSigning()) {
-            return;
-        }
         BookMeta meta = (BookMeta) event.getNewBookMeta().clone();
         List<String> pages = meta.getPages();
         List<String> converted = new ArrayList<>(pages.size());
@@ -55,8 +50,15 @@ public final class SpigotContentListener implements Listener {
             converted.add(result.text());
         }
         if (changed) {
-            meta.setPages(converted);
-            event.setNewBookMeta(meta);
+            try {
+                meta.setPages(converted);
+                event.setNewBookMeta(meta);
+            } catch (IllegalArgumentException alreadySigned) {
+                // pages are frozen once the book is signed on some versions
+                org.bukkit.Bukkit.getLogger().warning(
+                        "[UniversalEmoji] could not rewrite signed pages: "
+                                + alreadySigned.getMessage());
+            }
         }
     }
 }
