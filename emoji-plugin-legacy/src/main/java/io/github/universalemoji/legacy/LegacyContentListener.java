@@ -14,14 +14,53 @@ import org.bukkit.inventory.meta.BookMeta;
  * Converts emoji inside sign lines and book pages, next to chat.
  *
  * <p>Only the plain string API is used: it exists on every Spigot version this
- * plugin targets (1.13 - 1.18).
+ * plugin targets (1.13 - 1.18). Those versions have no sign dye API, so the
+ * sign keeps its default black text and the glyphs stay black blocks there.
  */
 public final class LegacyContentListener implements Listener {
+
+    /** Invisible advance declared by the pack's own {@code space} provider. */
+    private static final String SPACER = "\uef01";
 
     private final EmojiTextProcessor processor;
 
     public LegacyContentListener(EmojiTextProcessor processor) {
         this.processor = processor;
+    }
+
+    static boolean hasPua(String text) {
+        if (text == null) {
+            return false;
+        }
+        for (int i = 0; i < text.length(); ) {
+            int codePoint = text.codePointAt(i);
+            i += Character.charCount(codePoint);
+            if (codePoint >= 0xE000 && codePoint <= 0xEEFD) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Adds one pixel of advance wherever a glyph run meets ordinary text. */
+    static String spacing(String text) {
+        if (text == null || text.isEmpty()) {
+            return text;
+        }
+        StringBuilder out = new StringBuilder(text.length() + 8);
+        boolean afterGlyph = false;
+        for (int i = 0; i < text.length(); ) {
+            int codePoint = text.codePointAt(i);
+            i += Character.charCount(codePoint);
+            boolean glyph = codePoint >= 0xE000 && codePoint <= 0xEEFD;
+            if (!glyph && afterGlyph) {
+                out.append(SPACER);
+                afterGlyph = false;
+            }
+            out.appendCodePoint(codePoint);
+            afterGlyph = glyph;
+        }
+        return out.toString();
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -32,8 +71,8 @@ public final class LegacyContentListener implements Listener {
                 continue;
             }
             EmojiTextProcessor.Result result = processor.process(line);
-            if (result.changed()) {
-                event.setLine(i, result.text());
+            if (result.changed() || hasPua(result.text())) {
+                event.setLine(i, spacing(result.text()));
             }
         }
     }
@@ -46,8 +85,8 @@ public final class LegacyContentListener implements Listener {
         boolean changed = false;
         for (String page : pages) {
             EmojiTextProcessor.Result result = processor.process(page);
-            changed |= result.changed();
-            converted.add(result.text());
+            changed |= result.changed() || hasPua(result.text());
+            converted.add(spacing(result.text()));
         }
         if (changed) {
             try {
