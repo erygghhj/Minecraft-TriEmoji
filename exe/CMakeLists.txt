@@ -47,7 +47,7 @@ add_executable(universal_emoji_packer
 )
 
 if(WIN32)
-    target_link_libraries(universal_emoji_packer PRIVATE imgui_lib opengl32 comdlg32 shell32 ole32)
+    target_link_libraries(universal_emoji_packer PRIVATE SDL2::SDL2main imgui_lib opengl32 comdlg32 shell32 ole32)
     set_target_properties(universal_emoji_packer PROPERTIES WIN32_EXECUTABLE ON)
 elseif(APPLE)
     find_library(COCOA_LIBRARY Cocoa)
