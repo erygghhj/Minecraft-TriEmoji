@@ -29,4 +29,4 @@ add_library(main SHARED
 )
 target_include_directories(main PRIVATE ${IMGUI_DIR} ${IMGUI_DIR}/backends ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_compile_definitions(main PRIVATE IMGUI_DEFINE_MATH_OPERATORS)
-target_link_libraries(main imgui SDL2::SDL2 GLESv2 log android)
+target_link_libraries(main imgui SDL2::SDL2 GLESv3 log android)
