@@ -18,6 +18,8 @@ add_library(imgui STATIC
 )
 target_include_directories(imgui PUBLIC ${IMGUI_DIR} ${IMGUI_DIR}/backends)
 target_compile_definitions(imgui PUBLIC IMGUI_DEFINE_MATH_OPERATORS)
+target_include_directories(imgui PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/SDL/include)
+target_link_libraries(imgui PUBLIC SDL2::SDL2)
 
 add_library(main SHARED
     src/main.cpp
