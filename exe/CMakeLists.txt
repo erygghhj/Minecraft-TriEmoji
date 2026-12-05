@@ -62,4 +62,3 @@ endif()
 target_compile_definitions(universal_emoji_packer PRIVATE
     IMGUI_DEFINE_MATH_OPERATORS)
 
-install(TARGETS universal_emoji_packer RUNTIME DESTINATION .)

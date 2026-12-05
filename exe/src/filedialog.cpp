@@ -4,6 +4,7 @@
 #ifdef _WIN32
 #include <windows.h>
 #include <commdlg.h>
+#include <shlobj.h>
 
 std::vector<std::string> PickImages() {
     std::vector<std::string> out;
