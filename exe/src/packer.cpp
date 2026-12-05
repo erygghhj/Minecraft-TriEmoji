@@ -3,8 +3,12 @@
 #include <cstring>
 #include <cmath>
 #include <sstream>
+#ifdef _WIN32
+#include <direct.h>
+#else
 #include <sys/stat.h>
 #include <sys/types.h>
+#endif
 #include <algorithm>
 
 #define STB_IMAGE_IMPLEMENTATION
