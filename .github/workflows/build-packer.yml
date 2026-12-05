@@ -1,0 +1,61 @@
+name: Build Emoji Packer
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'exe/**'
+      - '.github/workflows/build-packer.yml'
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows
+          - os: ubuntu-latest
+            name: linux
+          - os: macos-latest
+            name: macos
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Linux GL deps
+        if: matrix.name == 'linux'
+        run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev libx11-dev libxext-dev
+
+      - name: Configure
+        run: cmake -S exe -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Package (windows)
+        if: matrix.name == 'windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item build/universal_emoji_packer.exe dist/UniversalEmojiPacker.exe
+          Copy-Item exe/README.md dist/README.md
+
+      - name: Package (linux)
+        if: matrix.name == 'linux'
+        run: |
+          mkdir -p dist
+          cp build/universal_emoji_packer dist/UniversalEmojiPacker-linux
+          cp exe/README.md dist/README.md
+
+      - name: Package (macos)
+        if: matrix.name == 'macos'
+        run: |
+          mkdir -p dist
+          cp -R build/universal_emoji_packer.app dist/UniversalEmojiPacker.app || cp build/universal_emoji_packer dist/UniversalEmojiPacker-macos
+          cp exe/README.md dist/README.md
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packer-${{ matrix.name }}
+          path: dist/**
