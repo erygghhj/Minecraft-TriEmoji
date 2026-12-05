@@ -50,6 +50,15 @@ std::string PickFolder() {
     return buf;
 }
 
+#elif defined(__ANDROID__)
+
+#include <vector>
+#include <string>
+std::vector<std::string> AndroidPickImages();
+
+std::vector<std::string> PickImages() { return AndroidPickImages(); }
+std::string PickFolder() { return ""; }
+
 #else
 
 #include <cstdio>

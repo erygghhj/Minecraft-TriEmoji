@@ -24,6 +24,11 @@ static void LoadChineseFont(float sizePx) {
 #elif __APPLE__
         "/System/Library/Fonts/PingFang.ttc",
         "/System/Library/Fonts/STHeiti Light.ttc",
+#elif defined(__ANDROID__)
+        "/system/fonts/NotoSansCJK-Regular.ttc",
+        "/system/fonts/NotoSansCJK.ttc",
+        "/system/fonts/DroidSansFallback.ttf",
+        "/system/fonts/NotoSansSC-Regular.otf",
 #else
         "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
         "/usr/share/fonts/truetype/wqy/wqy-microhei.ttc",
@@ -50,9 +55,15 @@ int main(int, char**) {
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
 
+#ifdef __ANDROID__
+    SDL_WindowFlags flags = (SDL_WindowFlags)(SDL_WINDOW_OPENGL | SDL_WINDOW_FULLSCREEN);
+    SDL_Window* win = SDL_CreateWindow("Universal Emoji 表情包生成器",
+        SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 0, 0, flags);
+#else
     SDL_WindowFlags flags = (SDL_WindowFlags)(SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);
     SDL_Window* win = SDL_CreateWindow("Universal Emoji 表情包生成器",
         SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 980, 720, flags);
+#endif
     if (!win) return 1;
     SDL_GLContext gl = SDL_GL_CreateContext(win);
     SDL_GL_MakeCurrent(win, gl);
@@ -70,7 +81,11 @@ int main(int, char**) {
 
     std::vector<std::string> images;
     char nameBuf[128] = "我的自定义表情";
+#ifdef __ANDROID__
+    std::string outDir = std::string(SDL_AndroidGetExternalStoragePath() ? SDL_AndroidGetExternalStoragePath() : ".") + "/output";
+#else
     std::string outDir = "./output";
+#endif
     int cellPx = 32;
     PackResult result;
     std::string status;

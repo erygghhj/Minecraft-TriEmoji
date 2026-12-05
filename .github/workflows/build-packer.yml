@@ -59,3 +59,33 @@ jobs:
         with:
           name: packer-${{ matrix.name }}
           path: dist/**
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Prepare SDL2 + ImGui sources
+        run: |
+          cd exe/android/app/jni
+          git clone --depth 1 --branch release-2.30.8 https://github.com/libsdl-org/SDL.git SDL
+          git clone --depth 1 --branch v1.90.9 https://github.com/ocornut/imgui.git imgui
+          cp -r ../../../src src
+          ls -1
+
+      - name: Build APK
+        run: |
+          cd exe/android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packer-android
+          path: exe/android/app/build/outputs/apk/debug/*.apk
